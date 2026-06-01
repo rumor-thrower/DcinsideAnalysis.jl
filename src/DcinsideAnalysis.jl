@@ -15,7 +15,7 @@ genrenovel 갤러리 텍스트 분석용 재사용 레이어.
 using Dcinside, DcinsideAnalysis
 
 api = Dcinside.API()
-Kiwi.load_user_dict!("dict/base.dict")
+Kiwi.load_user_dict!(DcinsideAnalysis.base_dict_path())
 df  = Corpus.collect(api, "genrenovel", ["나혼렙", "전독시"]; posts_per_keyword=20)
 ```
 """
@@ -30,5 +30,13 @@ include("Charts.jl")
 using .Kiwi, .Corpus, .DcinsideDataFrames, .NameDict, .Charts
 
 export Kiwi, Corpus, DcinsideDataFrames, NameDict, Charts
+
+"""
+    base_dict_path() -> String
+
+패키지에 동봉된 `dict/base.dict` 고유명사 사전의 절대 경로.
+설치 위치와 무관하게 동작한다.
+"""
+base_dict_path() = normpath(joinpath(pkgdir(@__MODULE__), "dict", "base.dict"))
 
 end # module DcinsideAnalysis
