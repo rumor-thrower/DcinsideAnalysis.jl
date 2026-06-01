@@ -11,6 +11,28 @@ analysis, and DataFrame/chart tooling. Built on top of `Dcinside.jl`.
 - `NameDict` — proper-noun dictionary parser (work/author entries)
 - `Charts` — shared SVG bar-chart renderer for analysis notebooks
 
+## Installation
+
+Neither package is registered in the General registry. This package depends on
+[`Dcinside.jl`](https://github.com/rumor-thrower/Dcinside.jl), declared via
+`[sources]` in `Project.toml`, so adding this package pulls the core in
+automatically:
+
+```julia
+using Pkg
+Pkg.add(url = "https://github.com/rumor-thrower/DcinsideAnalysis.jl")
+```
+
+To `using Dcinside` directly as well (e.g. to construct `Dcinside.API()`), add
+both explicitly:
+
+```julia
+Pkg.add(url = "https://github.com/rumor-thrower/Dcinside.jl")
+Pkg.add(url = "https://github.com/rumor-thrower/DcinsideAnalysis.jl")
+```
+
+Requires Python with `kiwipiepy` available to PyCall (used by the `Kiwi` module).
+
 ## Usage
 
 ```julia
